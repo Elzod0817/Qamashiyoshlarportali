@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Qamashi Yoshlar Portali</title>
+<link rel="icon" type="image/png" href="https://api-portal.gov.uz/uploads/64/2022/11/14/1c07928b-e007-d789-972b-cc04dd451dc8_authority_64.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            50:  '#e8f0fb',
+            100: '#c5d7f5',
+            200: '#9db9ed',
+            300: '#6e97e3',
+            400: '#4a7fda',
+            500: '#0056b3',
+            600: '#004a99',
+            700: '#003c7a',
+            800: '#002d5c',
+            900: '#001e3e',
+          }
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body:    ['"IBM Plex Sans"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --navy:      #0056b3;
+    --navy-dark: #003c7a;
+    --gold:      #c9a227;
+    --gold-lt:   #e8c96a;
+  }
+
+  * { font-family: 'IBM Plex Sans', sans-serif; }
+  h1,h2,h3,.font-display { font-family: 'Playfair Display', serif; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 3px; }
+  .dark ::-webkit-scrollbar-track { background: #1e293b; }
+  .dark ::-webkit-scrollbar-thumb { background: #4a7fda; }
+
+  /* ── Hero ── */
+  #hero {
+    background: linear-gradient(135deg, rgba(0,30,62,0.88) 0%, rgba(0,86,179,0.75) 50%, rgba(0,60,122,0.90) 100%),
+                url('https://upload.wikimedia.org/wikipedia/commons/8/8e/Qashqadaryo_viloyati_hokimligi.jpg') center/cover no-repeat;
+    min-height: 100vh;
+  }
+
+  /* ── Uzbek pattern border ── */
+  .pattern-border {
+    background: repeating-linear-gradient(90deg, var(--navy) 0, var(--navy) 8px, var(--gold) 8px, var(--gold) 12px, #1eb53a 12px, #1eb53a 20px, var(--gold) 20px, var(--gold) 24px);
+    height: 4px;
+  }
+
+  /* ── Nav ── */
+  #navbar {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: all .35s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(0,30,62,0.97) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+
+  /* ── Cards ── */
+  .org-card { transition: transform .28s, box-shadow .28s; }
+  .org-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,86,179,.18); }
+
+  .news-card { transition: transform .28s, box-shadow .28s; }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,86,179,.15); }
+
+  /* ── Stat counters ── */
+  .stat-num { font-family: 'Playfair Display', serif; color: var(--gold); }
+
+  /* ── Status badges ── */
+  .badge-faol   { background:#d1fae5; color:#065f46; }
+  .badge-boshl  { background:#dbeafe; color:#1e40af; }
+  .badge-reja   { background:#fef3c7; color:#92400e; }
+  .dark .badge-faol  { background:#064e3b; color:#6ee7b7; }
+  .dark .badge-boshl { background:#1e3a5f; color:#93c5fd; }
+  .dark .badge-reja  { background:#78350f; color:#fcd34d; }
+
+  /* ── Modal ── */
+  .modal-backdrop {
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(4px);
+  }
+  .modal-box {
+    animation: modalIn .28s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(.88) translateY(20px); }
+    to   { opacity:1; transform:scale(1)  translateY(0); }
+  }
+
+  /* ── Language toggle ── */
+  .lang-btn.active { background: var(--navy); color:#fff; }
+
+  /* ── Hamburger ── */
+  .ham-line { transition: all .28s; transform-origin: center; }
+
+  /* ── Section divider ── */
+  .section-title::after {
+    content:''; display:block; width:64px; height:3px;
+    background: linear-gradient(90deg,var(--navy),var(--gold));
+    margin:.75rem auto 0; border-radius:2px;
+  }
+
+  /* ── Smooth tab underline ── */
+  .tab-btn { position:relative; }
+  .tab-btn::after {
+    content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px;
+    background:var(--navy); transform:scaleX(0); transition:transform .2s;
+  }
+  .tab-btn.active::after { transform:scaleX(1); }
+  .dark .tab-btn::after  { background:#4a7fda; }
+
+  /* ── Admin sidebar tab ── */
+  .admin-tab.active { background:var(--navy); color:#fff; }
+  .dark .admin-tab.active { background:#4a7fda; }
+
+  /* ── Toast ── */
+  #toast {
+    transition: all .35s;
+    transform: translateX(120%);
+  }
+  #toast.show { transform: translateX(0); }
+
+  /* ── Floating action button ── */
+  .fab {
+    background: linear-gradient(135deg,var(--navy),#1a7fd4);
+    box-shadow: 0 8px 24px rgba(0,86,179,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .fab:hover { transform:scale(1.07); box-shadow:0 12px 32px rgba(0,86,179,.5); }
+
+  /* ── Table scroll wrapper ── */
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .table-wrap table { min-width:600px; }
+</style>
+</head>
+
+<body class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar" class="fixed top-1 left-0 right-0 z-[998] bg-transparent transition-all">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <div class="flex items-center gap-8">
+            <div id="logo-tap" class="w-12 h-12 flex-shrink-0 cursor-pointer select-none" title="Qamashi tumani">
+                <img src="https://api-portal.gov.uz/uploads/64/2022/11/14/1c07928b-e007-d789-972b-cc04dd451dc8_authority_64.png" 
+                     alt="Gerb" 
+                     class="w-full h-full object-contain">
+            </div>
+            
+            <div class="leading-tight hidden sm:block border-r border-white/20 pr-6">
+                <div class="text-white font-display font-bold text-lg leading-none" data-i18n="site_title">Qamashi</div>
+                <div class="text-blue-200 text-[10px] uppercase tracking-wider" data-i18n="site_subtitle">Yoshlar Portali</div>
+            </div>
+        </div>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden lg:flex items-center gap-4 ml-auto mr-auto">
+      <a href="#home"          class="nav-link text-white hover:text-yellow-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#about"         class="nav-link text-white hover:text-yellow-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#organizations" class="nav-link text-white hover:text-yellow-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_orgs">Tashkilotlar</a>
+      <a href="#news"          class="nav-link text-white hover:text-yellow-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_news">Yangiliklar</a>
+      <a href="#contact"       class="nav-link text-white hover:text-yellow-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_contact">Aloqa</a>
+    </div>
+
+    <!-- Controls: Lang + Theme + Hamburger -->
+    <div class="flex items-center gap-2">
+      <!-- Language Switcher -->
+      <div class="hidden sm:flex bg-white/10 rounded-lg overflow-hidden border border-white/20">
+        <button onclick="setLang('uz')" class="lang-btn px-2 py-1 text-xs text-white font-semibold transition-colors" id="lang-uz">UZ</button>
+        <button onclick="setLang('ru')" class="lang-btn px-2 py-1 text-xs text-white font-semibold transition-colors" id="lang-ru">RU</button>
+        <button onclick="setLang('en')" class="lang-btn px-2 py-1 text-xs text-white font-semibold transition-colors" id="lang-en">EN</button>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button id="theme-toggle" onclick="toggleTheme()"
+        class="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+        <span id="theme-icon">🌙</span>
+      </button>
+
+      <!-- Hamburger -->
+      <button id="hamburger" onclick="toggleMenu()"
+        class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg bg-white/10 border border-white/20">
+        <span class="ham-line block w-5 h-0.5 bg-white"></span>
+        <span class="ham-line block w-5 h-0.5 bg-white"></span>
+        <span class="ham-line block w-5 h-0.5 bg-white"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/97 backdrop-blur-lg border-t border-white/10">
+    <!-- Mobile Language Switcher -->
+    <div class="flex gap-2 px-4 pt-3 sm:hidden">
+      <button onclick="setLang('uz')" class="lang-btn flex-1 py-1.5 text-xs text-white font-semibold rounded border border-white/20 transition-colors" id="lang-uz-m">UZ</button>
+      <button onclick="setLang('ru')" class="lang-btn flex-1 py-1.5 text-xs text-white font-semibold rounded border border-white/20 transition-colors" id="lang-ru-m">RU</button>
+      <button onclick="setLang('en')" class="lang-btn flex-1 py-1.5 text-xs text-white font-semibold rounded border border-white/20 transition-colors" id="lang-en-m">EN</button>
+    </div>
+    <div class="flex flex-col p-4 gap-1">
+      <a href="#home"          onclick="closeMenu()" class="text-white hover:text-yellow-300 px-3 py-2.5 rounded-lg font-medium" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#about"         onclick="closeMenu()" class="text-white hover:text-yellow-300 px-3 py-2.5 rounded-lg font-medium" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#organizations" onclick="closeMenu()" class="text-white hover:text-yellow-300 px-3 py-2.5 rounded-lg font-medium" data-i18n="nav_orgs">Tashkilotlar</a>
+      <a href="#news"          onclick="closeMenu()" class="text-white hover:text-yellow-300 px-3 py-2.5 rounded-lg font-medium" data-i18n="nav_news">Yangiliklar</a>
+      <a href="#contact"       onclick="closeMenu()" class="text-white hover:text-yellow-300 px-3 py-2.5 rounded-lg font-medium" data-i18n="nav_contact">Aloqa</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="home" id="hero">
+  <div id="hero" class="flex flex-col items-center justify-center text-center px-4 py-32 min-h-screen">
+    <div data-aos="fade-down" data-aos-duration="900">
+      <span class="inline-block bg-yellow-400/20 border border-yellow-400/40 text-yellow-300 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6" data-i18n="hero_badge">
+        Qamashi tumani · O'zbekiston Respublikasi
+      </span>
+    </div>
+
+    <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"
+        class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-black leading-tight max-w-4xl mb-4">
+      <span data-i18n="hero_title1">Qamashi Yoshlari —</span><br>
+      <span class="text-yellow-300" data-i18n="hero_title2">Kelajak Poydevori</span>
+    </h1>
+
+    <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="250"
+       class="text-blue-100 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_subtitle">
+      Tuman miqyosida yoshlarni otaliqqa olish dasturi — bilim, kasbiy rivojlanish va innovatsion startuplar uchun platforma.
+    </p>
+
+    <div data-aos="fade-up" data-aos-delay="400" class="flex flex-wrap gap-4 justify-center">
+      <a href="#organizations"
+         class="bg-yellow-400 hover:bg-yellow-300 text-navy-900 font-bold px-8 py-3.5 rounded-xl transition-all duration-200 shadow-lg hover:shadow-yellow-400/30 hover:scale-105" data-i18n="hero_cta1">
+        Tashkilotlarni ko'rish
+      </a>
+      <a href="#news"
+         class="border-2 border-white/50 hover:border-white text-white hover:bg-white/10 font-semibold px-8 py-3.5 rounded-xl transition-all duration-200" data-i18n="hero_cta2">
+        Yangiliklar
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="mt-16 animate-bounce">
+      <svg class="w-6 h-6 text-white/50 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS BAND ═══════════════ -->
+<div class="bg-navy-800 dark:bg-navy-900 py-10">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div data-aos="zoom-in" data-aos-delay="0">
+      <div class="stat-num text-4xl font-black" id="stat-orgs">3</div>
+      <div class="text-blue-200 text-sm mt-1" data-i18n="stat_orgs">Tashkilot</div>
+    </div>
+    <div data-aos="zoom-in" data-aos-delay="100">
+      <div class="stat-num text-4xl font-black" id="stat-youth">12</div>
+      <div class="text-blue-200 text-sm mt-1" data-i18n="stat_youth">Otaliqqa olingan yosh</div>
+    </div>
+    <div data-aos="zoom-in" data-aos-delay="200">
+      <div class="stat-num text-4xl font-black" id="stat-startups">10</div>
+      <div class="text-blue-200 text-sm mt-1" data-i18n="stat_startups">Faol Startup</div>
+    </div>
+    <div data-aos="zoom-in" data-aos-delay="300">
+      <div class="stat-num text-4xl font-black" id="stat-news">3</div>
+      <div class="text-blue-200 text-sm mt-1" data-i18n="stat_news">Yangilik</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" class="py-20 bg-slate-50 dark:bg-slate-800">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <span class="text-navy-500 dark:text-blue-400 text-sm font-semibold tracking-widest uppercase" data-i18n="about_label">Biz Haqimizda</span>
+      <h2 class="section-title font-display text-3xl sm:text-4xl font-bold mt-2 text-navy-800 dark:text-white" data-i18n="about_title">Dastur Maqsadi</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div data-aos="fade-right">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-5" data-i18n="about_p1">
+          "Otaliqqa olingan yoshlar" dasturi Qamashi tumanidagi Milliy Gvardiya, IIB va Mudofaa vazirligi kabi davlat tuzilmalari tomonidan amalga oshiriladi.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="about_p2">
+          Dastur doirasida iqtidorli yoshlar aniqlanilib, ularga kasbiy yo'nalish, hayotiy ko'nikmalar va innovatsion startuplarni rivojlantirish imkoniyatlari taqdim etiladi.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="about_p3">
+          Har bir tashkilot 4 nafardan yosh iste'dodlarni o'z qaramog'iga olib, ularning raqamli iqtisodiyot va zamonaviy texnologiyalar sohasidagi rivojlanishiga ko'maklashadi.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <div class="flex items-center gap-2 bg-navy-50 dark:bg-navy-900 border border-navy-100 dark:border-navy-700 px-4 py-2 rounded-lg">
+            <span class="text-xl">🎓</span><span class="text-navy-700 dark:text-blue-200 text-sm font-medium" data-i18n="about_tag1">Ta'lim qo'llab-quvvatlash</span>
+          </div>
+          <div class="flex items-center gap-2 bg-navy-50 dark:bg-navy-900 border border-navy-100 dark:border-navy-700 px-4 py-2 rounded-lg">
+            <span class="text-xl">🚀</span><span class="text-navy-700 dark:text-blue-200 text-sm font-medium" data-i18n="about_tag2">Startup ekosistema</span>
+          </div>
+          <div class="flex items-center gap-2 bg-navy-50 dark:bg-navy-900 border border-navy-100 dark:border-navy-700 px-4 py-2 rounded-lg">
+            <span class="text-xl">🏅</span><span class="text-navy-700 dark:text-blue-200 text-sm font-medium" data-i18n="about_tag3">Kasbiy mentorlik</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-aos="fade-left" class="grid grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-700 rounded-2xl p-6 shadow-lg border border-slate-100 dark:border-slate-600 col-span-2">
+          <div class="text-3xl mb-3">🏛️</div>
+          <h3 class="font-display font-bold text-navy-800 dark:text-white text-lg mb-2" data-i18n="about_card1_title">Rasmiy Dastur</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm" data-i18n="about_card1_text">O'zbekiston Respublikasi Prezidentining "Yoshlar siyosati" farmoniga asosan tashkil etilgan tizimli dastur.</p>
+        </div>
+        <div class="bg-gradient-to-br from-navy-500 to-navy-700 rounded-2xl p-6 shadow-lg">
+          <div class="text-3xl mb-3">👥</div>
+          <div class="text-white font-bold text-2xl font-display">12+</div>
+          <div class="text-blue-200 text-sm" data-i18n="about_mini1">Tarbiyalanuvchi yosh</div>
+        </div>
+        <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl p-6 shadow-lg">
+          <div class="text-3xl mb-3">💡</div>
+          <div class="text-navy-900 font-bold text-2xl font-display">10+</div>
+          <div class="text-navy-700 text-sm" data-i18n="about_mini2">Startup loyiha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ORGANIZATIONS ═══════════════ -->
+<section id="organizations" class="py-20 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <span class="text-navy-500 dark:text-blue-400 text-sm font-semibold tracking-widest uppercase" data-i18n="orgs_label">Hamkor Tuzilmalar</span>
+      <h2 class="section-title font-display text-3xl sm:text-4xl font-bold mt-2 text-navy-800 dark:text-white" data-i18n="orgs_title">Tashkilotlar va Yoshlar</h2>
+    </div>
+
+    <div id="orgs-container" class="space-y-8">
+      <!-- Populated by JS -->
+      <div class="text-center py-16"><div class="animate-spin rounded-full h-12 w-12 border-4 border-navy-500 border-t-transparent mx-auto"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEWS ═══════════════ -->
+<section id="news" class="py-20 bg-slate-50 dark:bg-slate-800">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <span class="text-navy-500 dark:text-blue-400 text-sm font-semibold tracking-widest uppercase" data-i18n="news_label">So'nggi Yangiliklar</span>
+      <h2 class="section-title font-display text-3xl sm:text-4xl font-bold mt-2 text-navy-800 dark:text-white" data-i18n="news_title">Yangiliklar va Tadbirlar</h2>
+    </div>
+
+    <div id="news-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="text-center py-16 col-span-3"><div class="animate-spin rounded-full h-12 w-12 border-4 border-navy-500 border-t-transparent mx-auto"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="py-20 bg-white dark:bg-slate-900">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <span class="text-navy-500 dark:text-blue-400 text-sm font-semibold tracking-widest uppercase" data-i18n="contact_label">Bog'lanish</span>
+      <h2 class="section-title font-display text-3xl sm:text-4xl font-bold mt-2 text-navy-800 dark:text-white" data-i18n="contact_title">Aloqa Ma'lumotlari</h2>
+    </div>
+
+    <div id="contact-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- District Office -->
+    <div data-aos="fade-up" class="mt-10 bg-gradient-to-r from-navy-600 to-navy-800 rounded-2xl p-8 text-white shadow-2xl">
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+        <div class="text-5xl">🏛️</div>
+        <div class="flex-1">
+          <h3 class="font-display text-2xl font-bold mb-1" data-i18n="district_office">Qamashi Tuman Hokimligi</h3>
+          <p class="text-blue-200" data-i18n="district_address">Qashqadaryo viloyati, Qamashi tumani, Markaziy ko'cha 1</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <a href="tel:+998752250000" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
+            <span>📞</span><span class="text-sm">+998 75 225 00 00</span>
+          </a>
+          <a href="https://t.me/kamashi24" target="_blank" class="flex items-center gap-2 bg-[#26A5E4]/20 hover:bg-[#26A5E4]/30 px-4 py-2 rounded-lg transition-colors">
+            <span>✈️</span><span class="text-sm">@kamashi24</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="bg-navy-900 dark:bg-slate-950 py-10">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <div class="text-blue-200 text-sm" data-i18n="footer_copy">© 2026 Qamashi tumani yoshlar portali. Barcha huquqlar himoyalangan.</div>
+    <div class="text-blue-400 text-xs mt-2" data-i18n="footer_dev">O'zbekiston Respublikasi Qashqadaryo viloyati Qamashi tumani hokimligi</div>
+  </div>
+</footer>
+
+<!-- ═══════════════ NEWS DETAIL MODAL ═══════════════ -->
+<div id="news-modal" class="fixed inset-0 z-[990] hidden flex items-center justify-center p-4 modal-backdrop">
+  <div class="modal-box bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="relative">
+      <img id="nm-image" src="" class="w-full h-56 object-cover rounded-t-2xl hidden"/>
+      <button onclick="closeNewsModal()" class="absolute top-3 right-3 bg-black/40 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-black/60 transition">✕</button>
+    </div>
+    <div class="p-6 sm:p-8">
+      <span id="nm-category" class="text-xs font-semibold uppercase tracking-widest text-navy-500 dark:text-blue-400"></span>
+      <h2 id="nm-title" class="font-display text-2xl font-bold mt-2 mb-1 text-navy-800 dark:text-white"></h2>
+      <p class="text-slate-400 text-xs mb-4" id="nm-date"></p>
+      <p id="nm-content" class="text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN LOGIN MODAL ═══════════════ -->
+<div id="login-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="modal-box bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-sm p-8">
+    <div class="text-center mb-6">
+      <div class="text-4xl mb-2">🔐</div>
+      <h2 class="font-display text-2xl font-bold text-navy-800 dark:text-white" data-i18n="login_title">Admin Paneli</h2>
+      <p class="text-slate-400 text-sm mt-1" data-i18n="login_subtitle">Xavfsiz kirish</p>
+    </div>
+    <form id="login-form" onsubmit="doLogin(event)">
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="login_user">Foydalanuvchi nomi</label>
+        <input type="text" id="login-username" value="admin" required
+               class="w-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-500 transition"/>
+      </div>
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="login_pass">Parol</label>
+        <input type="password" id="login-password" required placeholder="••••••••"
+               class="w-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-500 transition"/>
+      </div>
+      <p id="login-error" class="text-red-500 text-sm mb-4 hidden" data-i18n="login_error">Noto'g'ri parol. Qayta urinib ko'ring.</p>
+      <button type="submit"
+              class="w-full bg-navy-500 hover:bg-navy-600 text-white font-bold py-3 rounded-xl transition-all duration-200 hover:scale-105">
+        <span data-i18n="login_btn">Kirish</span>
+      </button>
+      <button type="button" onclick="closeLoginModal()"
+              class="w-full mt-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm transition py-2" data-i18n="login_cancel">
+        Bekor qilish
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN DASHBOARD ═══════════════ -->
+<div id="admin-panel" class="fixed inset-0 z-[1001] hidden bg-slate-100 dark:bg-slate-900 overflow-y-auto">
+  <!-- Admin Header -->
+  <div class="bg-navy-800 dark:bg-navy-900 text-white shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">⚙️</span>
+        <span class="font-display font-bold" data-i18n="admin_title">Admin Boshqaruv Paneli</span>
+      </div>
+      <button onclick="closeAdmin()"
+              class="bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-lg text-sm font-medium transition">
+        ✕ <span data-i18n="admin_close">Chiqish</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Stats row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" id="admin-stats-row">
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow text-center">
+        <div class="text-2xl font-black text-navy-600 dark:text-blue-400 font-display" id="as-orgs">—</div>
+        <div class="text-slate-500 text-xs mt-1" data-i18n="stat_orgs">Tashkilot</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow text-center">
+        <div class="text-2xl font-black text-navy-600 dark:text-blue-400 font-display" id="as-youth">—</div>
+        <div class="text-slate-500 text-xs mt-1" data-i18n="stat_youth">Yosh</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow text-center">
+        <div class="text-2xl font-black text-navy-600 dark:text-blue-400 font-display" id="as-startups">—</div>
+        <div class="text-slate-500 text-xs mt-1" data-i18n="stat_startups">Startup</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow text-center">
+        <div class="text-2xl font-black text-navy-600 dark:text-blue-400 font-display" id="as-news">—</div>
+        <div class="text-slate-500 text-xs mt-1" data-i18n="stat_news">Yangilik</div>
+      </div>
+    </div>
+
+    <!-- Tab buttons -->
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-1">
+      <button onclick="switchAdminTab('orgs')"   id="tab-orgs"   class="admin-tab active px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow hover:shadow-md transition whitespace-nowrap" data-i18n="tab_orgs">Tashkilotlar</button>
+      <button onclick="switchAdminTab('youth')"  id="tab-youth"  class="admin-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow hover:shadow-md transition whitespace-nowrap" data-i18n="tab_youth">Yoshlar</button>
+      <button onclick="switchAdminTab('news')"   id="tab-news"   class="admin-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow hover:shadow-md transition whitespace-nowrap" data-i18n="tab_news">Yangiliklar</button>
+    </div>
+
+    <!-- ── ORGS TAB ── -->
+    <div id="admin-orgs" class="admin-tab-content">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-xl font-bold text-navy-800 dark:text-white" data-i18n="tab_orgs">Tashkilotlar</h3>
+          <button onclick="openOrgForm()" class="fab text-white px-5 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap">
+            + <span data-i18n="add_org">Tashkilot qo'shish</span>
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-left text-slate-500 dark:text-slate-400">
+                <th class="pb-3 font-medium">Icon</th>
+                <th class="pb-3 font-medium" data-i18n="th_name">Nomi</th>
+                <th class="pb-3 font-medium" data-i18n="th_short">Qisqa</th>
+                <th class="pb-3 font-medium" data-i18n="th_phone">Telefon</th>
+                <th class="pb-3 font-medium" data-i18n="th_actions">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orgs-tbody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YOUTH TAB ── -->
+    <div id="admin-youth" class="admin-tab-content hidden">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-xl font-bold text-navy-800 dark:text-white" data-i18n="tab_youth">Yoshlar</h3>
+          <button onclick="openYouthForm()" class="fab text-white px-5 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap">
+            + <span data-i18n="add_youth">Yosh qo'shish</span>
+          </button>
+        </div>
+        <div class="mb-4">
+          <select id="youth-org-filter" onchange="loadAdminYouth()" class="border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-3 py-2 text-sm">
+            <option value="">— Barcha tashkilotlar —</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-left text-slate-500 dark:text-slate-400">
+                <th class="pb-3 font-medium" data-i18n="th_name">F.I.O.</th>
+                <th class="pb-3 font-medium" data-i18n="th_birth">Tug'ilgan yil</th>
+                <th class="pb-3 font-medium" data-i18n="th_org">Tashkilot</th>
+                <th class="pb-3 font-medium" data-i18n="th_startup">Startup</th>
+                <th class="pb-3 font-medium" data-i18n="th_status">Holat</th>
+                <th class="pb-3 font-medium" data-i18n="th_actions">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-youth-tbody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NEWS TAB ── -->
+    <div id="admin-news" class="admin-tab-content hidden">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-xl font-bold text-navy-800 dark:text-white" data-i18n="tab_news">Yangiliklar</h3>
+          <button onclick="openNewsForm()" class="fab text-white px-5 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap">
+            + <span data-i18n="add_news">Yangilik qo'shish</span>
+          </button>
+        </div>
+        <div class="grid gap-4" id="admin-news-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ORG FORM MODAL ═══════════════ -->
+<div id="org-form-modal" class="fixed inset-0 z-[1002] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="modal-box bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+    <h2 id="org-form-title" class="font-display text-xl font-bold text-navy-800 dark:text-white mb-5">Tashkilot</h2>
+    <form id="org-form" onsubmit="saveOrg(event)">
+      <input type="hidden" id="org-id"/>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="col-span-2">
+          <label class="form-label">Nomi (UZ)</label>
+          <input type="text" id="org-name" required class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Nomi (RU)</label>
+          <input type="text" id="org-name-ru" class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Name (EN)</label>
+          <input type="text" id="org-name-en" class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Qisqa nom</label>
+          <input type="text" id="org-short" required class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Icon (emoji)</label>
+          <input type="text" id="org-icon" class="form-input" placeholder="🏛️"/>
+        </div>
+        <div class="col-span-2">
+          <label class="form-label">Tavsif (UZ)</label>
+          <textarea id="org-desc" rows="2" class="form-input"></textarea>
+        </div>
+        <div>
+          <label class="form-label">Telefon</label>
+          <input type="text" id="org-phone" class="form-input" placeholder="+998 ..."/>
+        </div>
+        <div>
+          <label class="form-label">Telegram</label>
+          <input type="text" id="org-telegram" class="form-input" placeholder="https://t.me/..."/>
+        </div>
+        <div class="col-span-2">
+          <label class="form-label">Manzil</label>
+          <input type="text" id="org-address" class="form-input"/>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-navy-500 hover:bg-navy-600 text-white font-semibold py-2.5 rounded-xl transition" data-i18n="btn_save">Saqlash</button>
+        <button type="button" onclick="closeOrgForm()" class="flex-1 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold py-2.5 rounded-xl transition" data-i18n="btn_cancel">Bekor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ YOUTH FORM MODAL ═══════════════ -->
+<div id="youth-form-modal" class="fixed inset-0 z-[1002] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="modal-box bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+    <h2 id="youth-form-title" class="font-display text-xl font-bold text-navy-800 dark:text-white mb-5">Yosh</h2>
+    <form id="youth-form" onsubmit="saveYouth(event)">
+      <input type="hidden" id="youth-id"/>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="col-span-2">
+          <label class="form-label">F.I.O.</label>
+          <input type="text" id="youth-name" required class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Tug'ilgan yil</label>
+          <input type="number" id="youth-year" min="1990" max="2015" required class="form-input"/>
+        </div>
+        <div>
+          <label class="form-label">Tashkilot</label>
+          <select id="youth-org" required class="form-input"></select>
+        </div>
+        <div class="col-span-2">
+          <label class="form-label">Startup nomi</label>
+          <input type="text" id="youth-startup" class="form-input"/>
+        </div>
+        <div class="col-span-2">
+          <label class="form-label">Startup tavsifi</label>
+          <textarea id="youth-startup-desc" rows="2" class="form-input"></textarea>
+        </div>
+        <div class="col-span-2">
+          <label class="form-label">Holat</label>
+          <select id="youth-status" class="form-input">
+            <option>Faol</option>
+            <option>Boshlangan</option>
+            <option>Rejalashtirilgan</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-navy-500 hover:bg-navy-600 text-white font-semibold py-2.5 rounded-xl transition" data-i18n="btn_save">Saqlash</button>
+        <button type="button" onclick="closeYouthForm()" class="flex-1 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-semibold py-2.5 rounded-xl transition" data-i18n="btn_cancel">Bekor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ NEWS FORM MODAL ═══════════════ -->
+<div id="news-form-modal" class="fixed inset-0 z-[1002] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="modal-box bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+    <h2 id="news-form-title" class="font-display text-xl font-bold text-navy-800 dark:text-white mb-5">Yangilik</h2>
+    <form id="news-form" onsubmit="saveNews(event)">
+      <input type="hidden" id="news-id"/>
+      <div class="space-y-4">
+        <div>
+          <label class="form-label">Sarlavha (UZ)</label>
+          <input type="text" id="news-title" required class="form-input"/>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">Sarlavha (RU)</label>
+            <input type="text" id="news-title-ru" class="form-input"/>
+          </div>
+          <div>
+            <label class="form-label">Title (EN)</label>
+            <input type="text" id="news-title-en" class="form-input"/>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Qisqa tavsif (UZ)</label>
+          <textarea id="news-summary" rows="2" required class="form-input"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">Qisqa tavsif (RU)</label>
+            <textarea id="news-summary-ru" rows="2" class="form-input"></textarea>
+          </div>
+          <div>
+            <label class="form-label">Summary (EN)</label>
+            <textarea id="news-summary-en" rows="2" class="form-input"></textarea>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">To'liq matn (UZ)</label>
+          <textarea id="news-content" rows="4" required class="form-input"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">To'liq matn (RU)</label>
+            <textarea id="news-content-ru" rows="4" class="form-input"></textarea>
+          </div>
+          <div>
+            <label class="form-label">Full text (EN)</label>
+            <textarea id="news-content-en" rows="4" class="form-input"></textarea>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">Kategoriya</label>
+            <select id="news-category" class="form-input">
+              <option>Yangilik</option>
+              <option>Tadbir</option>
+              <option>Yutuq</option>
+              <option>E'lon</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Rasm</label>
+            <input type="file" id="news-image" accept="image/*" class="form-input text-sm"/>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="news-published" checked class="w-4 h-4 accent-navy-500"/>
+          <label class="text-sm text-slate-700 dark:text-slate-300" data-i18n="news_publish">Nashr etilgan</label>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-4">
+        <button type="submit" class="flex-1 bg-navy-500 hover:bg-navy-600 text-white font-semibold py-2.5 rounded-xl transition" data-i18n="btn_save">Saqlash</button>
+        <button type="button" onclick="closeNewsForm()" class="flex-1 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-semibold py-2.5 rounded-xl transition" data-i18n="btn_cancel">Bekor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div id="toast" class="fixed bottom-6 right-6 z-[2000] bg-navy-800 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ═══════════════ INLINE STYLES FOR FORM ELEMENTS ═══════════════ -->
+<style>
+  .form-label {
+    display:block; font-size:.8rem; font-weight:500;
+    color:#475569; margin-bottom:.25rem;
+  }
+  .dark .form-label { color:#94a3b8; }
+  .form-input {
+    width:100%; border:1px solid #cbd5e1; border-radius:.6rem;
+    padding:.6rem .9rem; font-size:.875rem; background:#fff; color:#1e293b;
+    transition:border-color .2s, box-shadow .2s; outline:none;
+  }
+  .form-input:focus { border-color:#0056b3; box-shadow:0 0 0 3px rgba(0,86,179,.12); }
+  .dark .form-input { background:#1e293b; border-color:#475569; color:#e2e8f0; }
+  .dark .form-input:focus { border-color:#4a7fda; box-shadow:0 0 0 3px rgba(74,127,218,.15); }
+  select.form-input { cursor:pointer; }
+  textarea.form-input { resize:vertical; min-height:70px; }
+</style>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+'use strict';
+
+// ══════════════════════════════════════════════════
+//  TRANSLATIONS
+// ══════════════════════════════════════════════════
+const TRANSLATIONS = {
+  uz: {
+    site_title:'Qamashi', site_subtitle:'Yoshlar Portali',
+    nav_home:'Bosh sahifa', nav_about:'Biz haqimizda', nav_orgs:'Tashkilotlar', nav_news:'Yangiliklar', nav_contact:'Aloqa',
+    hero_badge:'Qamashi tumani · O\'zbekiston Respublikasi',
+    hero_title1:'Qamashi Yoshlari —', hero_title2:'Kelajak Poydevori',
+    hero_subtitle:'Tuman miqyosida yoshlarni otaliqqa olish dasturi — bilim, kasbiy rivojlanish va innovatsion startuplar uchun platforma.',
+    hero_cta1:'Tashkilotlarni ko\'rish', hero_cta2:'Yangiliklar',
+    stat_orgs:'Tashkilot', stat_youth:'Otaliqqa olingan yosh', stat_startups:'Faol Startup', stat_news:'Yangilik',
+    about_label:'Biz Haqimizda', about_title:'Dastur Maqsadi',
+    about_p1:'"Otaliqqa olingan yoshlar" dasturi Qamashi tumanidagi Milliy Gvardiya, IIB va Mudofaa vazirligi kabi davlat tuzilmalari tomonidan amalga oshiriladi.',
+    about_p2:'Dastur doirasida iqtidorli yoshlar aniqlanilib, ularga kasbiy yo\'nalish, hayotiy ko\'nikmalar va innovatsion startuplarni rivojlantirish imkoniyatlari taqdim etiladi.',
+    about_p3:'Har bir tashkilot 4 nafardan yosh iste\'dodlarni o\'z qaramog\'iga olib, ularning raqamli iqtisodiyot va zamonaviy texnologiyalar sohasidagi rivojlanishiga ko\'maklashadi.',
+    about_tag1:'Ta\'lim qo\'llab-quvvatlash', about_tag2:'Startup ekosistema', about_tag3:'Kasbiy mentorlik',
+    about_card1_title:'Rasmiy Dastur', about_card1_text:'O\'zbekiston Respublikasi Prezidentining "Yoshlar siyosati" farmoniga asosan tashkil etilgan tizimli dastur.',
+    about_mini1:'Tarbiyalanuvchi yosh', about_mini2:'Startup loyiha',
+    orgs_label:'Hamkor Tuzilmalar', orgs_title:'Tashkilotlar va Yoshlar',
+    youth_section:'Otaliqqa olingan yoshlar', startup_col:'Startup loyihasi', status_col:'Holat', year_col:'Yil',
+    news_label:'So\'nggi Yangiliklar', news_title:'Yangiliklar va Tadbirlar', read_more:'To\'liq o\'qish',
+    contact_label:'Bog\'lanish', contact_title:'Aloqa Ma\'lumotlari',
+    district_office:'Qamashi Tuman Hokimligi', district_address:'Qashqadaryo viloyati, Qamashi tumani, Markaziy ko\'cha 1',
+    footer_copy:'© 2026 Qamashi tumani yoshlar portali. Barcha huquqlar himoyalangan.',
+    footer_dev:'O\'zbekiston Respublikasi Qashqadaryo viloyati Qamashi tumani hokimligi',
+    login_title:'Admin Paneli', login_subtitle:'Xavfsiz kirish', login_user:'Foydalanuvchi nomi', login_pass:'Parol',
+    login_error:'Noto\'g\'ri parol. Qayta urinib ko\'ring.', login_btn:'Kirish', login_cancel:'Bekor qilish',
+    admin_title:'Admin Boshqaruv Paneli', admin_close:'Chiqish',
+    tab_orgs:'Tashkilotlar', tab_youth:'Yoshlar', tab_news:'Yangiliklar',
+    add_org:'Tashkilot qo\'shish', add_youth:'Yosh qo\'shish', add_news:'Yangilik qo\'shish',
+    th_name:'Nomi', th_short:'Qisqa', th_phone:'Telefon', th_actions:'Amallar',
+    th_birth:'Tug\'ilgan yil', th_org:'Tashkilot', th_startup:'Startup', th_status:'Holat',
+    btn_save:'Saqlash', btn_cancel:'Bekor', btn_edit:'Tahrirlash', btn_delete:'O\'chirish',
+    news_publish:'Nashr etilgan', no_data:'Ma\'lumot yo\'q',
+    confirm_delete:'Rostdan ham o\'chirmoqchimisiz?',
+    toast_saved:'Muvaffaqiyatli saqlandi!', toast_deleted:'O\'chirildi!', toast_error:'Xatolik yuz berdi.'
+  },
+  ru: {
+    site_title:'Камаши', site_subtitle:'Молодёжный портал',
+    nav_home:'Главная', nav_about:'О нас', nav_orgs:'Организации', nav_news:'Новости', nav_contact:'Контакты',
+    hero_badge:'Камашинский район · Республика Узбекистан',
+    hero_title1:'Молодёжь Камаши —', hero_title2:'Основа будущего',
+    hero_subtitle:'Районная программа наставничества молодёжи — платформа для знаний, профессионального роста и инновационных стартапов.',
+    hero_cta1:'Смотреть организации', hero_cta2:'Новости',
+    stat_orgs:'Организации', stat_youth:'Подопечная молодёжь', stat_startups:'Активных стартапов', stat_news:'Новостей',
+    about_label:'О нас', about_title:'Цель программы',
+    about_p1:'Программа «Подопечная молодёжь» реализуется государственными структурами Камашинского района: Национальной гвардией, ОВД и Министерством обороны.',
+    about_p2:'В рамках программы выявляются талантливые молодые люди, которым предоставляются возможности для профессионального ориентирования и развития инновационных стартапов.',
+    about_p3:'Каждая организация берёт под опеку 4 молодых таланта, содействуя их развитию в области цифровой экономики и современных технологий.',
+    about_tag1:'Образовательная поддержка', about_tag2:'Стартап-экосистема', about_tag3:'Профессиональное наставничество',
+    about_card1_title:'Официальная программа', about_card1_text:'Системная программа, созданная на основании указа Президента Республики Узбекистан о «Молодёжной политике».',
+    about_mini1:'Подопечных молодых людей', about_mini2:'Стартап-проектов',
+    orgs_label:'Организации-партнёры', orgs_title:'Организации и молодёжь',
+    youth_section:'Подопечная молодёжь', startup_col:'Стартап-проект', status_col:'Статус', year_col:'Год',
+    news_label:'Последние новости', news_title:'Новости и мероприятия', read_more:'Читать полностью',
+    contact_label:'Связь', contact_title:'Контактная информация',
+    district_office:'Хокимият Камашинского района', district_address:'Кашкадарьинская область, Камашинский район, ул. Центральная 1',
+    footer_copy:'© 2026 Молодёжный портал Камашинского района. Все права защищены.',
+    footer_dev:'Хокимият Камашинского района Кашкадарьинской области Республики Узбекистан',
+    login_title:'Панель администратора', login_subtitle:'Безопасный вход', login_user:'Имя пользователя', login_pass:'Пароль',
+    login_error:'Неверный пароль. Попробуйте снова.', login_btn:'Войти', login_cancel:'Отмена',
+    admin_title:'Панель управления', admin_close:'Выйти',
+    tab_orgs:'Организации', tab_youth:'Молодёжь', tab_news:'Новости',
+    add_org:'Добавить организацию', add_youth:'Добавить молодого человека', add_news:'Добавить новость',
+    th_name:'Название', th_short:'Краткое', th_phone:'Телефон', th_actions:'Действия',
+    th_birth:'Год рождения', th_org:'Организация', th_startup:'Стартап', th_status:'Статус',
+    btn_save:'Сохранить', btn_cancel:'Отмена', btn_edit:'Изменить', btn_delete:'Удалить',
+    news_publish:'Опубликовано', no_data:'Нет данных',
+    confirm_delete:'Вы уверены, что хотите удалить?',
+    toast_saved:'Успешно сохранено!', toast_deleted:'Удалено!', toast_error:'Произошла ошибка.'
+  },
+  en: {
+    site_title:'Qamashi', site_subtitle:'Youth Portal',
+    nav_home:'Home', nav_about:'About', nav_orgs:'Organizations', nav_news:'News', nav_contact:'Contact',
+    hero_badge:'Qamashi District · Republic of Uzbekistan',
+    hero_title1:'Qamashi Youth —', hero_title2:'Foundation of the Future',
+    hero_subtitle:'District-level youth mentorship program — a platform for education, professional growth, and innovative startups.',
+    hero_cta1:'View Organizations', hero_cta2:'News',
+    stat_orgs:'Organizations', stat_youth:'Youth under Tutelage', stat_startups:'Active Startups', stat_news:'News',
+    about_label:'About Us', about_title:'Program Mission',
+    about_p1:'The "Youth under Tutelage" program is implemented by state structures in Qamashi district: the National Guard, Internal Affairs, and the Ministry of Defense.',
+    about_p2:'Talented youth are identified and provided with opportunities for career guidance, life skills, and developing innovative startup projects.',
+    about_p3:'Each organization takes 4 young talents under its wing, helping them grow in the field of digital economy and modern technologies.',
+    about_tag1:'Educational Support', about_tag2:'Startup Ecosystem', about_tag3:'Professional Mentoring',
+    about_card1_title:'Official Program', about_card1_text:'A systematic program established under the Presidential decree on "Youth Policy" of the Republic of Uzbekistan.',
+    about_mini1:'Youth under care', about_mini2:'Startup projects',
+    orgs_label:'Partner Organizations', orgs_title:'Organizations & Youth',
+    youth_section:'Youth under Tutelage', startup_col:'Startup Project', status_col:'Status', year_col:'Year',
+    news_label:'Latest News', news_title:'News & Events', read_more:'Read more',
+    contact_label:'Contact', contact_title:'Contact Information',
+    district_office:'Qamashi District Hokimiyat', district_address:'Kashkadarya region, Qamashi district, Central street 1',
+    footer_copy:'© 2026 Qamashi district youth portal. All rights reserved.',
+    footer_dev:'Qamashi district Hokimiyat, Kashkadarya region, Republic of Uzbekistan',
+    login_title:'Admin Panel', login_subtitle:'Secure access', login_user:'Username', login_pass:'Password',
+    login_error:'Invalid password. Please try again.', login_btn:'Login', login_cancel:'Cancel',
+    admin_title:'Admin Dashboard', admin_close:'Exit',
+    tab_orgs:'Organizations', tab_youth:'Youth', tab_news:'News',
+    add_org:'Add Organization', add_youth:'Add Youth', add_news:'Add News',
+    th_name:'Name', th_short:'Short', th_phone:'Phone', th_actions:'Actions',
+    th_birth:'Birth Year', th_org:'Organization', th_startup:'Startup', th_status:'Status',
+    btn_save:'Save', btn_cancel:'Cancel', btn_edit:'Edit', btn_delete:'Delete',
+    news_publish:'Published', no_data:'No data',
+    confirm_delete:'Are you sure you want to delete?',
+    toast_saved:'Saved successfully!', toast_deleted:'Deleted!', toast_error:'An error occurred.'
+  }
+};
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+let currentLang  = localStorage.getItem('lang')  || 'uz';
+let authToken    = localStorage.getItem('authToken') || null;
+let tapCount     = 0;
+let tapTimer     = null;
+let allOrgs      = [];
+
+// ══════════════════════════════════════════════════
+//  i18n
+// ══════════════════════════════════════════════════
+function t(key) {
+  return TRANSLATIONS[currentLang][key] || TRANSLATIONS['uz'][key] || key;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+  // lang buttons
+  ['uz','ru','en'].forEach(lang => {
+    const btn  = document.getElementById(`lang-${lang}`);
+    const btnM = document.getElementById(`lang-${lang}-m`);
+    const active = lang === currentLang;
+    [btn, btnM].forEach(b => {
+      if (!b) return;
+      b.style.background = active ? 'var(--navy)' : '';
+      b.style.color      = active ? '#fff' : '';
+    });
+  });
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  applyTranslations();
+  renderPublicSections();
+}
+
+// ══════════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════════
+function applyTheme() {
+  const dark = localStorage.getItem('theme') === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+  document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains('dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  applyTheme();
+}
+
+// ══════════════════════════════════════════════════
+//  NAVBAR
+// ══════════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const nb = document.getElementById('navbar');
+  nb.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.add('hidden');
+}
+
+// ══════════════════════════════════════════════════
+//  HIDDEN ADMIN TRIGGERS
+// ══════════════════════════════════════════════════
+
+// Desktop: Alt+A
+document.addEventListener('keydown', e => {
+  if (e.altKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    if (authToken) openAdmin(); else openLoginModal();
+  }
+});
+
+// Mobile: 5 taps on logo
+document.getElementById('logo-tap').addEventListener('click', () => {
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+  if (tapCount >= 5) {
+    tapCount = 0;
+    if (authToken) openAdmin(); else openLoginModal();
+  }
+});
+
+// ══════════════════════════════════════════════════
+//  LOGIN
+// ══════════════════════════════════════════════════
+function openLoginModal() {
+  show('login-modal', true);
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-error').classList.add('hidden');
+  setTimeout(() => document.getElementById('login-password').focus(), 100);
+}
+function closeLoginModal() { show('login-modal', false); }
+
+async function doLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  try {
+    const res = await fetch('/api/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (res.ok && data.token) {
+      authToken = data.token;
+      localStorage.setItem('authToken', authToken);
+      closeLoginModal();
+      openAdmin();
+    } else {
+      document.getElementById('login-error').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+    }
+  } catch {
+    document.getElementById('login-error').classList.remove('hidden');
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  API HELPERS
+// ══════════════════════════════════════════════════
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type':'application/json', ...opts.headers };
+  if (authToken) headers['x-auth-token'] = authToken;
+
+  // For FormData, remove Content-Type (browser sets it with boundary)
+  if (opts.body instanceof FormData) delete headers['Content-Type'];
+
+  const res = await fetch(path, { ...opts, headers });
+  if (res.status === 401) {
+    authToken = null; localStorage.removeItem('authToken');
+    openLoginModal(); return null;
+  }
+  return res.json();
+}
+
+async function GET(path)           { return api(path, { method:'GET' }); }
+async function POST(path, data)    {
+  if (data instanceof FormData) return api(path, { method:'POST', body: data, headers:{} });
+  return api(path, { method:'POST',   body: JSON.stringify(data) });
+}
+async function PUT(path, data)     {
+  if (data instanceof FormData) return api(path, { method:'PUT',  body: data, headers:{} });
+  return api(path, { method:'PUT',    body: JSON.stringify(data) });
+}
+async function DELETE(path)        { return api(path, { method:'DELETE' }); }
+
+// ══════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════
+let toastTimer;
+function toast(msg, icon='✅') {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent  = msg;
+  document.getElementById('toast-icon').textContent = icon;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ══════════════════════════════════════════════════
+//  HELPER
+// ══════════════════════════════════════════════════
+function show(id, visible) {
+  const el = document.getElementById(id);
+  if (visible) { el.classList.remove('hidden'); el.classList.add('flex'); }
+  else         { el.classList.add('hidden');    el.classList.remove('flex'); }
+}
+
+function badgeClass(status) {
+  if (!status || status === 'Faol')           return 'badge-faol';
+  if (status === 'Boshlangan')                return 'badge-boshl';
+  return 'badge-reja';
+}
+
+function orgName(org) {
+  if (!org) return '';
+  if (currentLang === 'ru') return org.name_ru || org.name;
+  if (currentLang === 'en') return org.name_en || org.name;
+  return org.name;
+}
+
+function newsField(item, field) {
+  const key = currentLang !== 'uz' ? `${field}_${currentLang}` : field;
+  return item[key] || item[field] || '';
+}
+
+// ══════════════════════════════════════════════════
+//  PUBLIC SECTIONS RENDER
+// ══════════════════════════════════════════════════
+async function renderPublicSections() {
+  await renderOrganizations();
+  await renderNews();
+  await renderContacts();
+}
+
+async function renderOrganizations() {
+  const orgs = await GET('/api/organizations');
+  if (!orgs) return;
+  allOrgs = orgs;
+
+  const allYouth = await GET('/api/youth');
+  if (!allYouth) return;
+
+  const container = document.getElementById('orgs-container');
+  container.innerHTML = '';
+
+  orgs.forEach((org, idx) => {
+    const youth = allYouth.filter(y => y.organization_id === org.id);
+
+    const youthRows = youth.length
+      ? youth.map(y => `
+          <tr class="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors">
+            <td class="py-3 px-4">
+              <div class="font-medium text-slate-800 dark:text-slate-200">${y.full_name}</div>
+            </td>
+            <td class="py-3 px-4 text-slate-500 dark:text-slate-400">${y.birth_year}</td>
+            <td class="py-3 px-4">
+              <div class="font-medium text-navy-700 dark:text-blue-300">${y.startup_name || '—'}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${y.startup_description || ''}</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${badgeClass(y.startup_status)}">${y.startup_status}</span>
+            </td>
+          </tr>`).join('')
+      : `<tr><td colspan="4" class="py-8 text-center text-slate-400 text-sm">${t('no_data')}</td></tr>`;
+
+    container.innerHTML += `
+      <div data-aos="fade-up" data-aos-delay="${idx * 80}" class="org-card bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden">
+        <!-- Org Header -->
+        <div class="p-6 bg-gradient-to-r from-navy-700 to-navy-600 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">${org.icon}</div>
+          <div class="flex-1">
+            <h3 class="font-display text-xl font-bold text-white">${orgName(org)}</h3>
+            <p class="text-blue-200 text-sm mt-1">${currentLang==='ru' ? (org.desc_ru||org.description) : currentLang==='en' ? (org.desc_en||org.description) : org.description}</p>
+          </div>
+          <div class="flex flex-col gap-2">
+    ${org.phone ? `<a href="tel:${org.phone}" class="flex items-center gap-1.5 text-blue-200 hover:text-white transition"><span>📞</span> ${org.phone}</a>` : ''}
+    ${org.telegram ? `<a href="${org.telegram}" target="_blank" class="flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition font-medium">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.702.064-1.235-.464-1.915-.91-1.065-.7-1.667-1.135-2.701-1.815-1.196-.787-.42-1.219.261-1.928.178-.186 3.278-3.006 3.338-3.262.008-.032.014-.15-.056-.212-.07-.062-.173-.041-.248-.024-.106.024-1.793 1.139-5.061 3.345-.479.329-.912.49-1.298.481-.426-.009-1.246-.24-1.856-.438-.747-.242-1.341-.371-1.289-.784.027-.215.323-.436.886-.662 3.475-1.513 5.792-2.512 6.951-2.996 3.308-1.378 3.995-1.617 4.444-1.625.099-.002.32.023.463.14.121.098.154.23.167.322.013.091.018.257.01.406z"/></svg>
+        Telegram
+    </a>` : ''}
+</div>
+        </div>
+        <!-- Youth Table -->
+        <div class="table-wrap">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-600">
+                <th class="py-3 px-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${t('th_name')}</th>
+                <th class="py-3 px-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${t('year_col')}</th>
+                <th class="py-3 px-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${t('startup_col')}</th>
+                <th class="py-3 px-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${t('status_col')}</th>
+              </tr>
+            </thead>
+            <tbody>${youthRows}</tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3 bg-slate-50 dark:bg-slate-700/30 flex items-center justify-between">
+          <span class="text-xs text-slate-400">${t('youth_section')}: <strong>${youth.length}</strong></span>
+          <span class="text-xs bg-navy-100 dark:bg-navy-900/50 text-navy-700 dark:text-blue-300 px-3 py-1 rounded-full font-semibold">${org.short_name}</span>
+        </div>
+      </div>`;
+  });
+
+  AOS.refresh();
+}
+
+async function renderNews() {
+  const news = await GET('/api/news');
+  if (!news) return;
+  const grid = document.getElementById('news-grid');
+  grid.innerHTML = '';
+
+  if (!news.length) {
+    grid.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-400">${t('no_data')}</div>`;
+    return;
+  }
+
+  news.forEach((item, idx) => {
+    const title   = newsField(item, 'title');
+    const summary = newsField(item, 'summary');
+    const date    = new Date(item.created_at).toLocaleDateString(
+                      currentLang==='ru' ? 'ru-RU' : currentLang==='en' ? 'en-US' : 'uz-UZ',
+                      {year:'numeric', month:'long', day:'numeric'});
+
+    grid.innerHTML += `
+      <div data-aos="fade-up" data-aos-delay="${idx * 80}"
+           class="news-card bg-white dark:bg-slate-800 rounded-2xl shadow border border-slate-100 dark:border-slate-700 overflow-hidden cursor-pointer"
+           onclick="openNewsDetail(${item.id})">
+        ${item.image_url
+          ? `<img src="${item.image_url}" class="w-full h-48 object-cover" alt="${title}"/>`
+          : `<div class="w-full h-48 bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center text-5xl">📰</div>`}
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-widest text-navy-500 dark:text-blue-400">${item.category}</span>
+            <span class="text-xs text-slate-400">${date}</span>
+          </div>
+          <h3 class="font-display font-bold text-navy-800 dark:text-white text-lg mb-2 line-clamp-2">${title}</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-3 mb-4">${summary}</p>
+          <span class="text-navy-500 dark:text-blue-400 text-sm font-semibold hover:underline">${t('read_more')} →</span>
+        </div>
+      </div>`;
+  });
+
+  AOS.refresh();
+}
+
+async function openNewsDetail(id) {
+  const item = await GET(`/api/news/${id}`);
+  if (!item) return;
+  const title   = newsField(item, 'title');
+  const content = newsField(item, 'content');
+  const date    = new Date(item.created_at).toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
+
+  document.getElementById('nm-category').textContent = item.category;
+  document.getElementById('nm-title').textContent    = title;
+  document.getElementById('nm-date').textContent     = date;
+  document.getElementById('nm-content').textContent  = content;
+
+  const imgEl = document.getElementById('nm-image');
+  if (item.image_url) { imgEl.src = item.image_url; imgEl.classList.remove('hidden'); }
+  else                { imgEl.classList.add('hidden'); }
+
+  show('news-modal', true);
+}
+function closeNewsModal() { show('news-modal', false); }
+
+async function renderContacts() {
+  const orgs = allOrgs.length ? allOrgs : await GET('/api/organizations');
+  if (!orgs) return;
+  const grid = document.getElementById('contact-grid');
+  grid.innerHTML = '';
+  orgs.forEach((org, idx) => {
+    grid.innerHTML += `
+      <div data-aos="fade-up" data-aos-delay="${idx*80}"
+           class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow border border-slate-100 dark:border-slate-700">
+        <div class="text-3xl mb-3">${org.icon}</div>
+        <h3 class="font-display font-bold text-navy-800 dark:text-white mb-3">${orgName(org)}</h3>
+        ${org.address ? `<p class="text-slate-500 dark:text-slate-400 text-sm mb-3 flex gap-2"><span>📍</span>${org.address}</p>` : ''}
+        ${org.phone ? `<a href="tel:${org.phone}" class="flex items-center gap-2 text-navy-800 dark:text-blue-200 hover:underline text-sm mb-2">
+    <span class="text-red-500">📞</span> ${org.phone}
+</a>` : ''}
+${org.telegram ? `<a href="${org.telegram}" target="_blank" class="flex items-center gap-2 text-[#24A1DE] hover:underline text-sm font-medium">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.702.064-1.235-.464-1.915-.91-1.065-.7-1.667-1.135-2.701-1.815-1.196-.787-.42-1.219.261-1.928.178-.186 3.278-3.006 3.338-3.262.008-.032.014-.15-.056-.212-.07-.062-.173-.041-.248-.024-.106.024-1.793 1.139-5.061 3.345-.479.329-.912.49-1.298.481-.426-.009-1.246-.24-1.856-.438-.747-.242-1.341-.371-1.289-.784.027-.215.323-.436.886-.662 3.475-1.513 5.792-2.512 6.951-2.996 3.308-1.378 3.995-1.617 4.444-1.625.099-.002.32.023.463.14.121.098.154.23.167.322.013.091.018.257.01.406z"/>
+    </svg>
+    ${org.telegram.includes('t.me/') ? org.telegram.split('/').pop() : 'Telegram'}
+</a>` : ''} 
+      </div>`;
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  STATS
+// ══════════════════════════════════════════════════
+async function loadPublicStats() {
+  const orgs  = await GET('/api/organizations');
+  const youth = await GET('/api/youth');
+  const news  = await GET('/api/news');
+  if (!orgs || !youth || !news) return;
+  const startups = youth.filter(y => y.startup_name && y.startup_name.trim()).length;
+  document.getElementById('stat-orgs').textContent     = orgs.length;
+  document.getElementById('stat-youth').textContent    = youth.length;
+  document.getElementById('stat-startups').textContent = startups;
+  document.getElementById('stat-news').textContent     = news.length;
+}
+
+// ══════════════════════════════════════════════════
+//  ADMIN PANEL
+// ══════════════════════════════════════════════════
+async function openAdmin() {
+  show('admin-panel', true);
+  document.body.style.overflow = 'hidden';
+  await loadAdminStats();
+  await loadAdminOrgs();
+  switchAdminTab('orgs');
+}
+
+function closeAdmin() {
+  show('admin-panel', false);
+  document.body.style.overflow = '';
+}
+
+async function loadAdminStats() {
+  const s = await GET('/api/stats');
+  if (!s) return;
+  document.getElementById('as-orgs').textContent     = s.organizations;
+  document.getElementById('as-youth').textContent    = s.youth;
+  document.getElementById('as-startups').textContent = s.startups;
+  document.getElementById('as-news').textContent     = s.news;
+}
+
+function switchAdminTab(tab) {
+  ['orgs','youth','news'].forEach(t => {
+    document.getElementById(`admin-${t}`).classList.add('hidden');
+    document.getElementById(`tab-${t}`).classList.remove('active');
+  });
+  document.getElementById(`admin-${tab}`).classList.remove('hidden');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  if (tab === 'orgs')  loadAdminOrgs();
+  if (tab === 'youth') { loadOrgSelect(); loadAdminYouth(); }
+  if (tab === 'news')  loadAdminNews();
+}
+
+// ── Admin Orgs ─────────────────────────────────────
+async function loadAdminOrgs() {
+  const orgs = await GET('/api/organizations');
+  if (!orgs) return;
+  allOrgs = orgs;
+  const tbody = document.getElementById('admin-orgs-tbody');
+  tbody.innerHTML = orgs.map(o => `
+    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+      <td class="py-3 px-2 text-xl">${o.icon}</td>
+      <td class="py-3 px-2 font-medium text-slate-800 dark:text-slate-200">${o.name}</td>
+      <td class="py-3 px-2 text-slate-500 dark:text-slate-400">${o.short_name}</td>
+      <td class="py-3 px-2 text-slate-500 dark:text-slate-400">${o.phone||'—'}</td>
+      <td class="py-3 px-2">
+        <div class="flex gap-2">
+          <button onclick="editOrg(${o.id})" class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 px-3 py-1.5 rounded-lg font-medium transition">${t('btn_edit')}</button>
+          <button onclick="deleteOrg(${o.id})" class="text-xs bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 px-3 py-1.5 rounded-lg font-medium transition">${t('btn_delete')}</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function openOrgForm(org) {
+  document.getElementById('org-form-title').textContent = org ? t('btn_edit') : t('add_org');
+  document.getElementById('org-id').value       = org ? org.id  : '';
+  document.getElementById('org-name').value     = org ? org.name     : '';
+  document.getElementById('org-name-ru').value  = org ? org.name_ru  : '';
+  document.getElementById('org-name-en').value  = org ? org.name_en  : '';
+  document.getElementById('org-short').value    = org ? org.short_name : '';
+  document.getElementById('org-icon').value     = org ? org.icon      : '🏛️';
+  document.getElementById('org-desc').value     = org ? org.description : '';
+  document.getElementById('org-phone').value    = org ? org.phone     : '';
+  document.getElementById('org-telegram').value = org ? org.telegram  : '';
+  document.getElementById('org-address').value  = org ? org.address   : '';
+  show('org-form-modal', true);
+}
+function closeOrgForm() { show('org-form-modal', false); }
+
+async function editOrg(id) {
+  const org = await GET(`/api/organizations/${id}`);
+  if (org) openOrgForm(org);
+}
+
+async function saveOrg(e) {
+  e.preventDefault();
+  const id = document.getElementById('org-id').value;
+  const data = {
+    name:        document.getElementById('org-name').value,
+    name_ru:     document.getElementById('org-name-ru').value,
+    name_en:     document.getElementById('org-name-en').value,
+    short_name:  document.getElementById('org-short').value,
+    icon:        document.getElementById('org-icon').value,
+    description: document.getElementById('org-desc').value,
+    phone:       document.getElementById('org-phone').value,
+    telegram:    document.getElementById('org-telegram').value,
+    address:     document.getElementById('org-address').value,
+  };
+  const res = id ? await PUT(`/api/organizations/${id}`, data) : await POST('/api/organizations', data);
+  if (res) {
+    toast(t('toast_saved'));
+    closeOrgForm();
+    loadAdminOrgs();
+    loadAdminStats();
+    renderPublicSections();
+  } else toast(t('toast_error'), '❌');
+}
+
+async function deleteOrg(id) {
+  if (!confirm(t('confirm_delete'))) return;
+  const res = await DELETE(`/api/organizations/${id}`);
+  if (res && res.success) {
+    toast(t('toast_deleted'), '🗑️');
+    loadAdminOrgs();
+    loadAdminStats();
+    renderPublicSections();
+  } else toast(t('toast_error'), '❌');
+}
+
+// ── Admin Youth ────────────────────────────────────
+async function loadOrgSelect() {
+  const orgs = allOrgs.length ? allOrgs : await GET('/api/organizations');
+  if (!orgs) return;
+  allOrgs = orgs;
+
+  const select = document.getElementById('youth-org');
+  select.innerHTML = orgs.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
+
+  const filter = document.getElementById('youth-org-filter');
+  filter.innerHTML = `<option value="">— ${t('stat_orgs')} —</option>` +
+    orgs.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
+}
+
+async function loadAdminYouth() {
+  const orgId = document.getElementById('youth-org-filter').value;
+  const url   = orgId ? `/api/youth?org_id=${orgId}` : '/api/youth';
+  const youth = await GET(url);
+  if (!youth) return;
+
+  const tbody = document.getElementById('admin-youth-tbody');
+  tbody.innerHTML = youth.map(y => `
+    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+      <td class="py-3 px-2 font-medium text-slate-800 dark:text-slate-200">${y.full_name}</td>
+      <td class="py-3 px-2 text-slate-500 dark:text-slate-400">${y.birth_year}</td>
+      <td class="py-3 px-2 text-slate-500 dark:text-slate-400 text-sm">${y.org_name||'—'}</td>
+      <td class="py-3 px-2 text-slate-700 dark:text-slate-300 text-sm">${y.startup_name||'—'}</td>
+      <td class="py-3 px-2">
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeClass(y.startup_status)}">${y.startup_status}</span>
+      </td>
+      <td class="py-3 px-2">
+        <div class="flex gap-2">
+          <button onclick="editYouth(${y.id})" class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium transition">${t('btn_edit')}</button>
+          <button onclick="deleteYouth(${y.id})" class="text-xs bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-100 px-3 py-1.5 rounded-lg font-medium transition">${t('btn_delete')}</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function openYouthForm(youth) {
+  document.getElementById('youth-form-title').textContent = youth ? t('btn_edit') : t('add_youth');
+  document.getElementById('youth-id').value           = youth ? youth.id : '';
+  document.getElementById('youth-name').value         = youth ? youth.full_name : '';
+  document.getElementById('youth-year').value         = youth ? youth.birth_year : new Date().getFullYear() - 18;
+  document.getElementById('youth-startup').value      = youth ? youth.startup_name : '';
+  document.getElementById('youth-startup-desc').value = youth ? youth.startup_description : '';
+
+  const statusSel = document.getElementById('youth-status');
+  if (youth) statusSel.value = youth.startup_status;
+
+  // Set org select
+  if (youth) {
+    setTimeout(() => {
+      document.getElementById('youth-org').value = youth.organization_id;
+    }, 50);
+  }
+
+  show('youth-form-modal', true);
+}
+function closeYouthForm() { show('youth-form-modal', false); }
+
+async function editYouth(id) {
+  const y = await GET(`/api/youth/${id}`);
+  if (y) openYouthForm(y);
+}
+
+async function saveYouth(e) {
+  e.preventDefault();
+  const id = document.getElementById('youth-id').value;
+  const data = {
+    full_name:           document.getElementById('youth-name').value,
+    birth_year:          +document.getElementById('youth-year').value,
+    organization_id:     +document.getElementById('youth-org').value,
+    startup_name:        document.getElementById('youth-startup').value,
+    startup_description: document.getElementById('youth-startup-desc').value,
+    startup_status:      document.getElementById('youth-status').value,
+  };
+  const res = id ? await PUT(`/api/youth/${id}`, data) : await POST('/api/youth', data);
+  if (res) {
+    toast(t('toast_saved'));
+    closeYouthForm();
+    loadAdminYouth();
+    loadAdminStats();
+    renderOrganizations();
+  } else toast(t('toast_error'), '❌');
+}
+
+async function deleteYouth(id) {
+  if (!confirm(t('confirm_delete'))) return;
+  const res = await DELETE(`/api/youth/${id}`);
+  if (res && res.success) {
+    toast(t('toast_deleted'), '🗑️');
+    loadAdminYouth();
+    loadAdminStats();
+    renderOrganizations();
+  } else toast(t('toast_error'), '❌');
+}
+
+// ── Admin News ─────────────────────────────────────
+async function loadAdminNews() {
+  const news = await GET('/api/news/all');
+  if (!news) return;
+  const grid = document.getElementById('admin-news-grid');
+  grid.innerHTML = news.map(item => `
+    <div class="flex flex-col sm:flex-row gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+      ${item.image_url
+        ? `<img src="${item.image_url}" class="w-full sm:w-24 h-24 object-cover rounded-lg flex-shrink-0" alt=""/>`
+        : `<div class="w-full sm:w-24 h-24 bg-gradient-to-br from-navy-500 to-navy-700 rounded-lg flex-shrink-0 flex items-center justify-center text-3xl">📰</div>`}
+      <div class="flex-1 min-w-0">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-navy-500 dark:text-blue-400 uppercase">${item.category}</span>
+            <h4 class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5 line-clamp-1">${item.title}</h4>
+            <p class="text-slate-400 text-sm line-clamp-2 mt-1">${item.summary}</p>
+          </div>
+          <div class="flex flex-col gap-1.5 flex-shrink-0">
+            <button onclick="editNewsItem(${item.id})" class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium transition whitespace-nowrap">${t('btn_edit')}</button>
+            <button onclick="deleteNews(${item.id})" class="text-xs bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-100 px-3 py-1.5 rounded-lg font-medium transition whitespace-nowrap">${t('btn_delete')}</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 mt-2">
+          <span class="text-xs text-slate-400">${new Date(item.created_at).toLocaleDateString()}</span>
+          <span class="text-xs ${item.published ? 'text-green-600 dark:text-green-400' : 'text-slate-400'}">${item.published ? '● ' + t('news_publish') : '○ Yashirin'}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openNewsForm(item) {
+  document.getElementById('news-form-title').textContent  = item ? t('btn_edit') : t('add_news');
+  document.getElementById('news-id').value         = item ? item.id : '';
+  document.getElementById('news-title').value      = item ? item.title    : '';
+  document.getElementById('news-title-ru').value   = item ? item.title_ru : '';
+  document.getElementById('news-title-en').value   = item ? item.title_en : '';
+  document.getElementById('news-summary').value    = item ? item.summary    : '';
+  document.getElementById('news-summary-ru').value = item ? item.summary_ru : '';
+  document.getElementById('news-summary-en').value = item ? item.summary_en : '';
+  document.getElementById('news-content').value    = item ? item.content    : '';
+  document.getElementById('news-content-ru').value = item ? item.content_ru : '';
+  document.getElementById('news-content-en').value = item ? item.content_en : '';
+  document.getElementById('news-category').value   = item ? item.category   : 'Yangilik';
+  document.getElementById('news-published').checked = item ? !!item.published : true;
+  document.getElementById('news-image').value = '';
+  show('news-form-modal', true);
+}
+function closeNewsForm() { show('news-form-modal', false); }
+
+async function editNewsItem(id) {
+  const item = await GET(`/api/news/${id}`);
+  if (item) openNewsForm(item);
+}
+
+async function saveNews(e) {
+  e.preventDefault();
+  const id = document.getElementById('news-id').value;
+  const fd = new FormData();
+  fd.append('title',      document.getElementById('news-title').value);
+  fd.append('title_ru',   document.getElementById('news-title-ru').value);
+  fd.append('title_en',   document.getElementById('news-title-en').value);
+  fd.append('summary',    document.getElementById('news-summary').value);
+  fd.append('summary_ru', document.getElementById('news-summary-ru').value);
+  fd.append('summary_en', document.getElementById('news-summary-en').value);
+  fd.append('content',    document.getElementById('news-content').value);
+  fd.append('content_ru', document.getElementById('news-content-ru').value);
+  fd.append('content_en', document.getElementById('news-content-en').value);
+  fd.append('category',   document.getElementById('news-category').value);
+  fd.append('published',  document.getElementById('news-published').checked ? '1' : '0');
+  const imgFile = document.getElementById('news-image').files[0];
+  if (imgFile) fd.append('image', imgFile);
+
+  const res = id ? await PUT(`/api/news/${id}`, fd) : await POST('/api/news', fd);
+  if (res) {
+    toast(t('toast_saved'));
+    closeNewsForm();
+    loadAdminNews();
+    loadAdminStats();
+    renderNews();
+  } else toast(t('toast_error'), '❌');
+}
+
+async function deleteNews(id) {
+  if (!confirm(t('confirm_delete'))) return;
+  const res = await DELETE(`/api/news/${id}`);
+  if (res && res.success) {
+    toast(t('toast_deleted'), '🗑️');
+    loadAdminNews();
+    loadAdminStats();
+    renderNews();
+  } else toast(t('toast_error'), '❌');
+}
+
+// ══════════════════════════════════════════════════
+//  CLOSE ON BACKDROP CLICK
+// ══════════════════════════════════════════════════
+['login-modal','news-modal','org-form-modal','youth-form-modal','news-form-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) {
+      if (id === 'login-modal')       closeLoginModal();
+      if (id === 'news-modal')        closeNewsModal();
+      if (id === 'org-form-modal')    closeOrgForm();
+      if (id === 'youth-form-modal')  closeYouthForm();
+      if (id === 'news-form-modal')   closeNewsForm();
+    }
+  });
+});
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', async () => {
+  applyTheme();
+  applyTranslations();
+
+  AOS.init({
+    duration: 750,
+    easing:   'ease-out-cubic',
+    once:     true,
+    offset:   60
+  });
+
+  await loadPublicStats();
+  await renderPublicSections();
+});
+</script>
+</body>
+</html>
